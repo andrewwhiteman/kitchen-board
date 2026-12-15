@@ -430,8 +430,8 @@ try { CFG = JSON.parse(localStorage.getItem(CFG_KEY) || "null"); } catch {}
 async function call(a, params, body){
   if (!CFG) throw new Error("not connected");
   let r;
-  if (body) r = await fetch(CFG.u, { method: "POST", body: JSON.stringify(Object.assign({ a, c: CFG.c }, body)) });
-  else r = await fetch(CFG.u + "?" + new URLSearchParams(Object.assign({ a, c: CFG.c }, params || {})));
+  if (body) r = await fetch(CFG.u, { method: "POST", body: JSON.stringify(Object.assign({ a, k: CFG.c }, body)) });
+  else r = await fetch(CFG.u + "?" + new URLSearchParams(Object.assign({ a, k: CFG.c }, params || {})));
   const j = await r.json();
   if (!j.ok) throw new Error(j.error || "Something went wrong");
   return j;
